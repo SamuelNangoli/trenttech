@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trent Tech — IT Services in Kampala, Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0B1F3A;
+      --navy-mid:#112845;
+      --navy-soft:#1a3658;
+      --cyan:    #00C2CB;
+      --cyan-dim: rgba(0,194,203,0.15);
+      --cyan-glow: rgba(0,194,203,0.35);
+      --white:   #ffffff;
+      --gray-50: #f7f9fc;
+      --gray-100:#eef1f6;
+      --gray-400:#8a9ab8;
+      --gray-600:#4a5c7a;
+      --text:    #1c2e48;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(11,31,58,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11,31,58,0.92);
+      border-bottom: 1px solid rgba(0,194,203,0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: var(--cyan);
+      color: var(--navy) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; color: var(--navy) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 64px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(0,194,203,0.09) 0%, transparent 70%),
+        linear-gradient(160deg, var(--navy) 0%, #0d2645 55%, #0a1c35 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* geometric background lines */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,194,203,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,194,203,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      padding: 4rem 5%;
+    }
+
+    /* pulse dot — the signature element */
+    .pulse-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 0 0 var(--cyan-glow);
+      animation: pulse 2.4s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 var(--cyan-glow); }
+      60%  { box-shadow: 0 0 0 14px rgba(0,194,203,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,194,203,0); }
+    }
+
+    .pulse-rule-line {
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .pulse-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .hero-inner h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-inner h1 em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .hero-subtext {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cyan);
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 0 0 0 var(--cyan-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px var(--cyan-glow);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      background: rgba(0,194,203,0.07);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5.5rem 5%; }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--gray-600);
+      font-size: 1rem;
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    .section-header { margin-bottom: 3rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--gray-50); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(11,31,58,0.13);
+      border-color: var(--cyan-dim);
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cyan-dim);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-icon svg { color: var(--cyan); }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+    }
+
+    /* ── WHY ME ── */
+    #why { background: var(--navy); }
+
+    #why .section-title { color: var(--white); }
+    #why .section-eyebrow { color: var(--cyan); }
+    #why .section-sub { color: rgba(255,255,255,0.55); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,194,203,0.14);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: background 0.22s;
+    }
+
+    .why-card:hover { background: rgba(0,194,203,0.07); }
+
+    .why-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .why-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── BOOKING ── */
+    #booking { background: var(--white); }
+
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .booking-aside h3 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .booking-aside p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .aside-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text);
+    }
+
+    .aside-badge svg { color: var(--cyan); flex-shrink: 0; }
+
+    .booking-form {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--gray-100);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-dim);
+    }
+
+    .form-group input.error,
+    .form-group select.error,
+    .form-group textarea.error {
+      border-color: #e84040;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #e84040;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .field-error.visible { display: block; }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .success-msg {
+      display: none;
+      background: rgba(0,194,203,0.1);
+      border: 1px solid rgba(0,194,203,0.35);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+
+    .success-msg.visible { display: block; }
+
+    .success-msg h4 {
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+
+    .success-msg p { font-size: 0.875rem; color: var(--gray-600); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--gray-50); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .contact-card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--cyan-dim);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-card-icon svg { color: var(--cyan); }
+
+    .contact-card span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: var(--gray-400);
+    }
+
+    .contact-card strong {
+      font-size: 0.95rem;
+      color: var(--navy);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 2.5rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid rgba(0,194,203,0.1);
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .footer-brand span { color: var(--cyan); }
+
+    .footer-tagline {
+      font-size: 0.825rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.25rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 64px; left: 0; right: 0;
+        background: var(--navy);
+        padding: 1.5rem 5%;
+        gap: 1.25rem;
+        border-bottom: 1px solid rgba(0,194,203,0.12);
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+
+      .booking-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 4rem 5%; }
+    }
+
+    /* ── CURSOR SPOTLIGHT ── */
+    .cursor-spotlight {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(0, 194, 203, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    .cursor-spotlight.hidden {
+      opacity: 0;
+    }
+
+    @media (max-width: 768px) {
+      .cursor-spotlight { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { animation: none; }
+      .cursor-spotlight { display: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<!-- CURSOR SPOTLIGHT -->
+<div class="cursor-spotlight" id="cursorSpotlight"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Trent<span>Tech</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="pulse-rule">
+      <div class="pulse-dot"></div>
+      <div class="pulse-rule-line"></div>
+      <span class="pulse-label">IT Services · Kampala, Uganda</span>
+    </div>
+    <h1>Your tech problems,<br><em>solved — fast.</em></h1>
+    <p class="hero-subtext">Reliable WiFi setup, smart web solutions, and hands-on IT support built for Kampala's homes, offices, and growing businesses.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Book an Appointment
+      </a>
+      <a href="#contact" class="btn-outline">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <span class="section-eyebrow">What I offer</span>
+    <h2 class="section-title">Services tailored for<br>Uganda's tech landscape</h2>
+    <p class="section-sub">From setting up your first hotspot to building a full web platform — I've got the skillset and local know-how to deliver.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M1.5 8.5a13 13 0 0 1 21 0"/><path d="M5 12a9 9 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <h3>WiFi & Internet Setup</h3>
+      <p>Hotspot configuration, home and office network installation, MikroTik & TP-Link setups, and troubleshooting slow or unreliable connections.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <h3>IT Consulting & Support</h3>
+      <p>On-site and remote technical support for individuals and SMEs. Hardware diagnosis, software setup, malware removal, and staff IT training.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </div>
+      <h3>Web & App Development</h3>
+      <p>Custom websites, business landing pages, and mobile-ready web apps — built clean, fast, and optimized for Ugandan internet conditions.</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M17 17V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10"/><path d="M11 21H5a2 2 0 0 1-2-2v-1"/><path d="M21 12v7a2 2 0 0 1-2 2h-7"/><path d="M19 8h-6a2 2 0 0 0-2 2v6"/>
+        </svg>
+      </div>
+      <h3>System Admin & Cloud</h3>
+      <p>Linux/Windows server management, Azure & cloud migrations, automated backups, and remote monitoring for always-on uptime.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE ME -->
+<section id="why">
+  <div class="section-header">
+    <span class="section-eyebrow">Why choose me</span>
+    <h2 class="section-title">Local expertise.<br>International standards.</h2>
+    <p class="section-sub">I know Kampala's infrastructure, ISPs, and business realities — and I back that with certified technical skills.</p>
+  </div>
+  <div class="why-grid">
+
+    <div class="why-card">
+      <div class="why-number">01</div>
+      <h3>Same-Day Response</h3>
+      <p>Most issues get a response within the hour. For critical outages, I aim to be on-site or connected remotely the same day.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-number">02</div>
+      <h3>Certified & Current</h3>
+      <p>IBM AI Fundamentals certified via Cisco Networking Academy. Continuously training — no outdated solutions or guesswork.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-number">03</div>
+      <h3>Kampala-First Thinking</h3>
+      <p>I understand MTN & Airtel infrastructure, load-shedding realities, and how local businesses actually use technology.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-number">04</div>
+      <h3>Transparent Pricing</h3>
+      <p>Clear rates, no hidden charges, and honest advice about what you actually need — not upselling for the sake of it.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="booking-aside">
+      <span class="section-eyebrow">Get in touch</span>
+      <h2 class="section-title">Book an Appointment</h2>
+      <p>Tell me what you need and pick a date. I'll confirm within a few hours and we'll get your issue sorted.</p>
+
+      <div class="aside-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Typical response time: <strong>under 3 hours</strong></span>
+      </div>
+      <div class="aside-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Available for individuals, SMEs & schools</span>
+      </div>
+      <div class="aside-badge">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>On-site across Kampala & remote support available</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="booking-form">
+        <form id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" placeholder="e.g. Sarah Nakato" />
+              <span class="field-error" id="fname-err">Please enter your name.</span>
+            </div>
+            <div class="form-group">
+              <label for="femail">Email Address *</label>
+              <input type="email" id="femail" placeholder="you@example.com" />
+              <span class="field-error" id="femail-err">Enter a valid email address.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fphone">Phone / WhatsApp *</label>
+              <input type="tel" id="fphone" placeholder="+256 7XX XXX XXX" />
+              <span class="field-error" id="fphone-err">Please enter your phone number.</span>
+            </div>
+            <div class="form-group">
+              <label for="fservice">Service Needed *</label>
+              <select id="fservice">
+                <option value="">— Select a service —</option>
+                <option value="wifi">WiFi & Internet Setup</option>
+                <option value="support">IT Consulting & Support</option>
+                <option value="webdev">Web & App Development</option>
+                <option value="sysadmin">System Admin & Cloud</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+              <span class="field-error" id="fservice-err">Please select a service.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fdate">Preferred Date *</label>
+            <input type="date" id="fdate" />
+            <span class="field-error" id="fdate-err">Please pick a date.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="fmessage">Briefly describe the issue or project</label>
+            <textarea id="fmessage" placeholder="e.g. My office WiFi keeps dropping out, affects 6 staff members. Have a TP-Link router..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary form-submit">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Booking Request
+          </button>
+        </form>
+
+        <div class="success-msg" id="successMsg">
+          <h4>✅ Booking request received!</h4>
+          <p>Thanks! I'll review your request and get back to you within a few hours. Check your inbox (and spam folder) for a confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-eyebrow">Reach out</span>
+    <h2 class="section-title">Let's talk</h2>
+    <p class="section-sub">Prefer to reach out directly? I'm available on WhatsApp, email, and in-person across Kampala.</p>
+  </div>
+  <div class="contact-grid">
+
+    <a class="contact-card" href="https://wa.me/256753480959?text=Hi%20Uncle%20Li%2C%20I%20found%20Trent%20Tech%20and%20need%20IT%20help." target="_blank" rel="noopener">
+      <div class="contact-card-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </div>
+      <span>WhatsApp</span>
+      <strong>+256 7534 80959</strong>
+    </a>
+
+    <a class="contact-card" href="mailto:unclelison@gmail.com">
+      <div class="contact-card-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <span>Email</span>
+      <strong>unclelison@gmail.com</strong>
+    </a>
+
+    <div class="contact-card contact-card--static">
+      <div class="contact-card-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <span>Location</span>
+      <strong>Kampala, Uganda<br>On-site & Remote</strong>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Trent<span>Tech</span></div>
+    <div class="footer-tagline">Reliable IT, right here in Kampala.</div>
+  </div>
+  <div class="footer-copy">© <span id="yr"></span> Uncle Li / Trent Tech. All rights reserved.</div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // CURSOR SPOTLIGHT
+  const spotlight = document.getElementById('cursorSpotlight');
+
+  document.addEventListener('mousemove', (e) => {
+    spotlight.style.left = e.clientX + 'px';
+    spotlight.style.top = e.clientY + 'px';
+    spotlight.classList.remove('hidden');
+  });
+
+  document.addEventListener('mouseleave', () => {
+    spotlight.classList.add('hidden');
+  });
+
+  document.addEventListener('mouseenter', () => {
+    spotlight.classList.remove('hidden');
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const nav = document.getElementById('navLinks');
+  ham.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Set min date for booking to today
+  const dateInput = document.getElementById('fdate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  // Form validation
+  const form = document.getElementById('bookingForm');
+  const successMsg = document.getElementById('successMsg');
+
+  function setError(fieldId, errId, condition) {
+    const field = document.getElementById(fieldId);
+    const err = document.getElementById(errId);
+    if (condition) {
+      field.classList.add('error');
+      err.classList.add('visible');
+      return false;
+    } else {
+      field.classList.remove('error');
+      err.classList.remove('visible');
+      return true;
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name    = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const phone   = document.getElementById('fphone').value.trim();
+    const service = document.getElementById('fservice').value;
+    const date    = document.getElementById('fdate').value;
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    const v1 = setError('fname',    'fname-err',    !name);
+    const v2 = setError('femail',   'femail-err',   !emailOk);
+    const v3 = setError('fphone',   'fphone-err',   !phone);
+    const v4 = setError('fservice', 'fservice-err', !service);
+    const v5 = setError('fdate',    'fdate-err',    !date);
+
+    if (v1 && v2 && v3 && v4 && v5) {
+      form.style.display = 'none';
+      successMsg.classList.add('visible');
+    }
+  });
+
+  // Clear error on input
+  ['fname','femail','fphone','fservice','fdate'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById(id).classList.remove('error');
+      const errEl = document.getElementById(id + '-err');
+      if (errEl) errEl.classList.remove('visible');
+    });
+  });
+</script>
+</body>
+</html>
